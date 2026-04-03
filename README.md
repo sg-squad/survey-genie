@@ -38,6 +38,25 @@ Demonstrate a simple survey from config
     make run-ui
     ```
 
+6. Install the Playwright UI test tooling:
+
+    ```bash
+    make install-ui-test
+    ```
+
+7. Run the Playwright UI tests:
+
+    ```bash
+    make test-ui
+    ```
+
+The initial Playwright coverage verifies that:
+
+- the index page renders successfully
+- unknown routes return a custom `404.html` page
+
+The UI tests use Python Playwright so the repository stays Python-only.
+
 ## Containerising
 
 This repository utilises Docker and Colima to containerise the application.

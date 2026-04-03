@@ -174,3 +174,7 @@ survey_genie/templates/components
 survey_genie/templates/layout
 .DS_Store
 .vscode
+node_modules/
+playwright-report/
+test-results/
+ui-screenshot.png
