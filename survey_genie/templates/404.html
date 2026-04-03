@@ -1,0 +1,53 @@
+{% extends "core.html" %}
+{%- set current_path = url_for("index") -%}
+{%- set page_title = "Page Not Found" -%}
+
+{% block header %}
+{{
+    onsHeader({
+        "title": pageConfig.header.title | default(pageConfig.title),
+        "classes": pageConfig.header.classes,
+        "variants": pageConfig.header.variants,
+        "wide": pageConfig.wide,
+        "language": pageConfig.language,
+        "button": pageConfig.signoutButton,
+        "toggleNavigationButton": pageConfig.toggleNavigationButton,
+        "navigation": pageConfig.navigation,
+        "browserBanner": pageConfig.browserBanner,
+        "phase": pageConfig.phase,
+        "assetsURL": assetsURL,
+        "serviceLinks": pageConfig.serviceLinks,
+        "mastheadLogo": pageConfig.header.mastheadLogo,
+        "noMasthead": pageConfig.header.noMasthead,
+        "orgLogo": pageConfig.header.orgLogo,
+        "orgMobileLogo": pageConfig.header.orgMobileLogo,
+        "orgLogoAlt": pageConfig.header.orgLogoAlt,
+        "orgLogoHref": pageConfig.header.orgLogoHref,
+        "titleLogo": pageConfig.header.titleLogo,
+        "titleLogoClasses": pageConfig.header.titleLogoClasses,
+        "titleLogoMobile": pageConfig.header.titleLogoMobile,
+        "titleLogoMobileClasses": pageConfig.header.titleLogoMobileClasses,
+        "titleLogoAlt": pageConfig.header.titleLogoAlt,
+        "titleLogoHref": pageConfig.header.titleLogoHref,
+        "customHeaderLogo": pageConfig.header.customHeaderLogo
+    })
+}}
+{% endblock %}
+
+{% block pageContent %}
+<main id="main-content">
+    <div class="ons-page__container ons-container ons-u-pb-xl ons-u-pt-xl">
+        <div class="ons-grid">
+            <div class="ons-grid__col ons-col-8@m">
+                <h1 class="ons-u-fs-xxl">Page Not Found</h1>
+                <p class="ons-u-mt-m">
+                    The page you are looking for cannot be found.
+                </p>
+                <p class="ons-u-mt-no">
+                    Return to the <a href="{{ url_for("index") }}">homepage</a>.
+                </p>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

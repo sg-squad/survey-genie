@@ -18,15 +18,22 @@ load-design-system-templates:  ## Load the design system templates
 run-ui: ## Run the UI
 	poetry run flask --app survey_genie run --debug -p 8000
 
+install-ui-test: ## Install Playwright UI test dependencies and browser
+	poetry install --with dev --no-root
+	poetry run playwright install chromium
+
+test-ui: ## Run the Playwright UI tests
+	poetry run pytest tests/ui
+
 format-python: ## Format the python code (auto fix)
 	poetry run isort . --verbose
-	poetry run flake8 .
+	poetry run flake8 . --exclude=.git,.venv,node_modules,test-results
 	poetry run black .
 	poetry run ruff check . --fix
 
 format-python-nofix: ## Format the python code (no fix)
 	poetry run isort . --check --verbose
-	poetry run flake8 . 
+	poetry run flake8 . --exclude=.git,.venv,node_modules,test-results
 	poetry run black . --check
 	poetry run ruff check .
 
